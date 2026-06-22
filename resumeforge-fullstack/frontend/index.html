@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResumeForge — Build Your Professional Resume</title>
+  <meta name="description" content="Create a stunning, professional resume online. ResumeForge helps you build, customize, and download your resume in minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="url(#logoGrad)"/>
+            <rect x="6" y="7" width="16" height="2" rx="1" fill="white" opacity="0.9"/>
+            <rect x="6" y="12" width="12" height="2" rx="1" fill="white" opacity="0.7"/>
+            <rect x="6" y="17" width="14" height="2" rx="1" fill="white" opacity="0.7"/>
+            <circle cx="20" cy="18" r="5" fill="url(#circleGrad)"/>
+            <path d="M18 18l1.5 1.5L22 16" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7C3AED"/>
+                <stop offset="1" stop-color="#06B6D4"/>
+              </linearGradient>
+              <linearGradient id="circleGrad" x1="15" y1="13" x2="25" y2="23" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10B981"/>
+                <stop offset="1" stop-color="#059669"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">Resume<span class="logo-accent">Forge</span></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#builder" class="nav-link">Builder</a>
+        <a href="#preview" class="nav-link">Preview</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="resetBtn" title="Reset all fields">↺ Reset</button>
+        <button class="btn btn-primary" id="downloadBtn">⬇ Download PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ Professional Resume Builder</div>
+      <h1 class="hero-title">Craft Your Perfect<br/><span class="gradient-text">Resume</span> in Minutes</h1>
+      <p class="hero-subtitle">Fill in your details, watch your resume come to life in real-time, and download a print-ready PDF.</p>
+      <a href="#builder" class="btn btn-primary btn-lg hero-cta">Start Building →</a>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll to build</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ===== MAIN APP ===== -->
+  <main class="app-container" id="builder">
+
+    <!-- LEFT: FORM PANEL -->
+    <aside class="form-panel" id="formPanel">
+
+      <!-- Tab Navigation -->
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="personal" id="tab-personal">
+          <span class="tab-icon">👤</span> Personal
+        </button>
+        <button class="tab-btn" data-tab="summary" id="tab-summary">
+          <span class="tab-icon">📝</span> Summary
+        </button>
+        <button class="tab-btn" data-tab="experience" id="tab-experience">
+          <span class="tab-icon">💼</span> Experience
+        </button>
+        <button class="tab-btn" data-tab="education" id="tab-education">
+          <span class="tab-icon">🎓</span> Education
+        </button>
+        <button class="tab-btn" data-tab="skills" id="tab-skills">
+          <span class="tab-icon">⚡</span> Skills
+        </button>
+        <button class="tab-btn" data-tab="projects" id="tab-projects">
+          <span class="tab-icon">🚀</span> Projects
+        </button>
+        <button class="tab-btn" data-tab="certifications" id="tab-certifications">
+          <span class="tab-icon">🏅</span> Certs
+        </button>
+      </div>
+
+      <!-- PERSONAL TAB -->
+      <div class="tab-content active" id="tab-personal-content">
+        <div class="section-header">
+          <h2 class="section-title">Personal Information</h2>
+          <p class="section-desc">Your basic contact details</p>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" class="form-input" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" class="form-input" placeholder="Doe" />
+          </div>
+          <div class="form-group full-width">
+            <label for="jobTitle">Job Title / Role *</label>
+            <input type="text" id="jobTitle" class="form-input" placeholder="Senior Software Engineer" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" class="form-input" placeholder="john@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" class="form-input" placeholder="+1 (555) 000-0000" />
+          </div>
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" class="form-input" placeholder="New York, NY" />
+          </div>
+          <div class="form-group">
+            <label for="website">Website / Portfolio</label>
+            <input type="url" id="website" class="form-input" placeholder="https://johndoe.dev" />
+          </div>
+          <div class="form-group">
+            <label for="linkedin">LinkedIn</label>
+            <input type="url" id="linkedin" class="form-input" placeholder="linkedin.com/in/johndoe" />
+          </div>
+          <div class="form-group">
+            <label for="github">GitHub</label>
+            <input type="text" id="github" class="form-input" placeholder="github.com/johndoe" />
+          </div>
+          <div class="form-group">
+            <label for="accentColor">Accent Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="accentColor" class="color-picker" value="#7C3AED" />
+              <span class="color-label" id="colorLabel">#7C3AED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUMMARY TAB -->
+      <div class="tab-content" id="tab-summary-content">
+        <div class="section-header">
+          <h2 class="section-title">Professional Summary</h2>
+          <p class="section-desc">A brief overview of your career</p>
+        </div>
+        <div class="form-group">
+          <label for="summary">Summary</label>
+          <textarea id="summary" class="form-input form-textarea" rows="6"
+            placeholder="Results-driven software engineer with 5+ years of experience building scalable web applications. Passionate about clean code, performance, and delivering exceptional user experiences..."></textarea>
+          <div class="char-count"><span id="summaryCount">0</span> / 500</div>
+        </div>
+      </div>
+
+      <!-- EXPERIENCE TAB -->
+      <div class="tab-content" id="tab-experience-content">
+        <div class="section-header">
+          <h2 class="section-title">Work Experience</h2>
+          <p class="section-desc">Your professional journey</p>
+        </div>
+        <div id="experienceList"></div>
+        <button class="btn btn-add" id="addExperience">+ Add Experience</button>
+      </div>
+
+      <!-- EDUCATION TAB -->
+      <div class="tab-content" id="tab-education-content">
+        <div class="section-header">
+          <h2 class="section-title">Education</h2>
+          <p class="section-desc">Your academic background</p>
+        </div>
+        <div id="educationList"></div>
+        <button class="btn btn-add" id="addEducation">+ Add Education</button>
+      </div>
+
+      <!-- SKILLS TAB -->
+      <div class="tab-content" id="tab-skills-content">
+        <div class="section-header">
+          <h2 class="section-title">Skills</h2>
+          <p class="section-desc">Technical and soft skills</p>
+        </div>
+        <div class="form-group">
+          <label for="skillInput">Add a Skill</label>
+          <div class="skill-input-row">
+            <input type="text" id="skillInput" class="form-input" placeholder="e.g. React.js" />
+            <select id="skillLevel" class="form-input skill-level-select">
+              <option value="Expert">Expert</option>
+              <option value="Advanced">Advanced</option>
+              <option value="Intermediate" selected>Intermediate</option>
+              <option value="Beginner">Beginner</option>
+            </select>
+            <button class="btn btn-add-skill" id="addSkillBtn">Add</button>
+          </div>
+        </div>
+        <div id="skillsList" class="skills-tags"></div>
+      </div>
+
+      <!-- PROJECTS TAB -->
+      <div class="tab-content" id="tab-projects-content">
+        <div class="section-header">
+          <h2 class="section-title">Projects</h2>
+          <p class="section-desc">Showcase your best work</p>
+        </div>
+        <div id="projectsList"></div>
+        <button class="btn btn-add" id="addProject">+ Add Project</button>
+      </div>
+
+      <!-- CERTIFICATIONS TAB -->
+      <div class="tab-content" id="tab-certifications-content">
+        <div class="section-header">
+          <h2 class="section-title">Certifications & Awards</h2>
+          <p class="section-desc">Your achievements and credentials</p>
+        </div>
+        <div id="certificationsList"></div>
+        <button class="btn btn-add" id="addCertification">+ Add Certification</button>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT: PREVIEW PANEL -->
+    <section class="preview-panel" id="preview">
+      <div class="preview-toolbar">
+        <span class="preview-label">📄 Live Preview</span>
+        <div class="preview-actions">
+          <button class="btn btn-ghost btn-sm" id="zoomOut">−</button>
+          <span class="zoom-level" id="zoomLevel">100%</span>
+          <button class="btn btn-ghost btn-sm" id="zoomIn">+</button>
+        </div>
+      </div>
+      <div class="preview-scroll-area">
+        <div class="resume-wrapper" id="resumeWrapper">
+          <div class="resume" id="resumeDocument">
+
+            <!-- Resume Header -->
+            <div class="resume-header" id="resumeHeader">
+              <div class="resume-name-block">
+                <h1 class="resume-name" id="previewName">Your Name</h1>
+                <p class="resume-title" id="previewTitle">Job Title</p>
+              </div>
+              <div class="resume-contact" id="previewContact">
+                <span class="contact-placeholder">Fill in your details →</span>
+              </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="resume-section" id="previewSummarySection" style="display:none">
+              <div class="resume-section-title">
+                <span class="section-icon">▪</span> Professional Summary
+              </div>
+              <p class="resume-summary-text" id="previewSummary"></p>
+            </div>
+
+            <!-- Experience -->
+            <div class="resume-section" id="previewExperienceSection" style="display:none">
+              <div class="resume-section-title">
+                <span class="section-icon">▪</span> Work Experience
+              </div>
+              <div id="previewExperience"></div>
+            </div>
+
+            <!-- Education -->
+            <div class="resume-section" id="previewEducationSection" style="display:none">
+              <div class="resume-section-title">
+                <span class="section-icon">▪</span> Education
+              </div>
+              <div id="previewEducation"></div>
+            </div>
+
+            <!-- Skills -->
+            <div class="resume-section" id="previewSkillsSection" style="display:none">
+              <div class="resume-section-title">
+                <span class="section-icon">▪</span> Skills
+              </div>
+              <div id="previewSkills" class="resume-skills-grid"></div>
+            </div>
+
+            <!-- Projects -->
+            <div class="resume-section" id="previewProjectsSection" style="display:none">
+              <div class="resume-section-title">
+                <span class="section-icon">▪</span> Projects
+              </div>
+              <div id="previewProjects"></div>
+            </div>
+
+            <!-- Certifications -->
+            <div class="resume-section" id="previewCertificationsSection" style="display:none">
+              <div class="resume-section-title">
+                <span class="section-icon">▪</span> Certifications & Awards
+              </div>
+              <div id="previewCertifications"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EXPERIENCE TEMPLATE -->
+  <template id="experienceTemplate">
+    <div class="dynamic-item" data-type="experience">
+      <div class="dynamic-item-header">
+        <span class="item-title-preview">New Experience</span>
+        <button class="btn-remove" title="Remove">✕</button>
+      </div>
+      <div class="dynamic-item-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Job Title *</label>
+            <input type="text" class="form-input exp-jobtitle" placeholder="Software Engineer" />
+          </div>
+          <div class="form-group">
+            <label>Company *</label>
+            <input type="text" class="form-input exp-company" placeholder="Google" />
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" class="form-input exp-location" placeholder="Mountain View, CA" />
+          </div>
+          <div class="form-group">
+            <label>Start Date</label>
+            <input type="text" class="form-input exp-startdate" placeholder="Jan 2020" />
+          </div>
+          <div class="form-group">
+            <label>End Date</label>
+            <input type="text" class="form-input exp-enddate" placeholder="Present" />
+          </div>
+          <div class="form-group full-width">
+            <label>Description / Achievements</label>
+            <textarea class="form-input form-textarea exp-description" rows="4"
+              placeholder="• Led development of key features that improved performance by 40%&#10;• Collaborated with cross-functional teams to deliver projects on time&#10;• Mentored 3 junior developers"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- EDUCATION TEMPLATE -->
+  <template id="educationTemplate">
+    <div class="dynamic-item" data-type="education">
+      <div class="dynamic-item-header">
+        <span class="item-title-preview">New Education</span>
+        <button class="btn-remove" title="Remove">✕</button>
+      </div>
+      <div class="dynamic-item-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Degree / Certificate *</label>
+            <input type="text" class="form-input edu-degree" placeholder="B.S. Computer Science" />
+          </div>
+          <div class="form-group">
+            <label>Institution *</label>
+            <input type="text" class="form-input edu-institution" placeholder="MIT" />
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" class="form-input edu-location" placeholder="Cambridge, MA" />
+          </div>
+          <div class="form-group">
+            <label>Graduation Year</label>
+            <input type="text" class="form-input edu-year" placeholder="2022" />
+          </div>
+          <div class="form-group">
+            <label>GPA</label>
+            <input type="text" class="form-input edu-gpa" placeholder="3.8/4.0" />
+          </div>
+          <div class="form-group full-width">
+            <label>Honors / Activities</label>
+            <input type="text" class="form-input edu-honors" placeholder="Dean's List, Computer Science Club President" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- PROJECT TEMPLATE -->
+  <template id="projectTemplate">
+    <div class="dynamic-item" data-type="project">
+      <div class="dynamic-item-header">
+        <span class="item-title-preview">New Project</span>
+        <button class="btn-remove" title="Remove">✕</button>
+      </div>
+      <div class="dynamic-item-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Project Name *</label>
+            <input type="text" class="form-input proj-name" placeholder="E-Commerce Platform" />
+          </div>
+          <div class="form-group">
+            <label>Tech Stack</label>
+            <input type="text" class="form-input proj-tech" placeholder="React, Node.js, MongoDB" />
+          </div>
+          <div class="form-group">
+            <label>Project URL</label>
+            <input type="url" class="form-input proj-url" placeholder="https://github.com/..." />
+          </div>
+          <div class="form-group full-width">
+            <label>Description</label>
+            <textarea class="form-input form-textarea proj-description" rows="3"
+              placeholder="Built a full-stack e-commerce platform with real-time inventory management..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- CERTIFICATION TEMPLATE -->
+  <template id="certificationTemplate">
+    <div class="dynamic-item" data-type="certification">
+      <div class="dynamic-item-header">
+        <span class="item-title-preview">New Certification</span>
+        <button class="btn-remove" title="Remove">✕</button>
+      </div>
+      <div class="dynamic-item-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Certification Name *</label>
+            <input type="text" class="form-input cert-name" placeholder="AWS Solutions Architect" />
+          </div>
+          <div class="form-group">
+            <label>Issuing Organization</label>
+            <input type="text" class="form-input cert-org" placeholder="Amazon Web Services" />
+          </div>
+          <div class="form-group">
+            <label>Date Obtained</label>
+            <input type="text" class="form-input cert-date" placeholder="March 2024" />
+          </div>
+          <div class="form-group">
+            <label>Credential ID</label>
+            <input type="text" class="form-input cert-id" placeholder="ABC-123456" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
